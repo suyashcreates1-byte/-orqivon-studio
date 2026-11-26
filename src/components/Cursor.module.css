@@ -1,0 +1,41 @@
+@media (hover: hover) {
+  .dot {
+    position: fixed;
+    top: 0; left: 0;
+    width: 6px;
+    height: 6px;
+    border-radius: 50%;
+    background: var(--color-primary);
+    pointer-events: none;
+    z-index: var(--z-cursor);
+    transform: translate(-50%, -50%);
+    transition: width 0.3s, height 0.3s, background 0.3s;
+    will-change: transform;
+  }
+
+  .dot.hovering {
+    width: 10px;
+    height: 10px;
+    background: var(--color-accent);
+  }
+
+  .ring {
+    position: fixed;
+    top: 0; left: 0;
+    width: 36px;
+    height: 36px;
+    border-radius: 50%;
+    border: 1px solid rgba(214, 183, 122, 0.45);
+    pointer-events: none;
+    z-index: var(--z-cursor);
+    transform: translate(-50%, -50%);
+    transition: width 0.4s var(--ease-out-expo), height 0.4s var(--ease-out-expo), border-color 0.3s;
+    will-change: transform;
+  }
+
+  .ring.hovering {
+    width: 54px;
+    height: 54px;
+    border-color: rgba(196, 160, 82, 0.75);
+  }
+}

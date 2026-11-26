@@ -1,0 +1,9 @@
+/* App-level layout reset — global styles are in index.css */
+#root {
+  min-height: 100vh;
+  isolation: isolate;
+}
+
+main {
+  position: relative;
+}

@@ -1,0 +1,222 @@
+.hero {
+  position: relative;
+  width: 100%;
+  min-height: 100svh;
+  display: flex;
+  align-items: center;
+  overflow: hidden;
+}
+
+/* ── Canvas ───────────────────────── */
+.canvasWrap {
+  position: absolute;
+  inset: 0;
+  z-index: 0;
+}
+
+.canvasFallback {
+  position: absolute;
+  inset: 0;
+  background: radial-gradient(ellipse at 65% 50%, #1a1200 0%, #0a0800 60%);
+}
+
+/* ── Gradient overlays ────────────── */
+.overlayBottom {
+  position: absolute;
+  bottom: 0; left: 0; right: 0;
+  height: 42%;
+  background: linear-gradient(to top, var(--color-bg) 0%, transparent 100%);
+  z-index: 1;
+  pointer-events: none;
+}
+
+.overlayLeft {
+  position: absolute;
+  top: 0; left: 0; bottom: 0;
+  width: 52%;
+  background: linear-gradient(to right, rgba(10,8,0,0.96) 0%, rgba(10,8,0,0.65) 50%, transparent 100%);
+  z-index: 1;
+  pointer-events: none;
+}
+
+.overlayRight {
+  position: absolute;
+  top: 0; right: 0; bottom: 0;
+  width: 18%;
+  background: linear-gradient(to left, rgba(10,8,0,0.22) 0%, transparent 100%);
+  z-index: 1;
+  pointer-events: none;
+}
+
+/* ── Content ──────────────────────── */
+.content {
+  position: relative;
+  z-index: 2;
+  width: 100%;
+  padding-top: 96px;
+}
+
+.inner {
+  max-width: 1360px;
+  margin: 0 auto;
+  padding: 0 clamp(24px, 5vw, 80px);
+  max-width: 700px;
+  margin-left: clamp(24px, 10vw, 160px);
+}
+
+/* ── Eyebrow ──────────────────────── */
+.eyebrow {
+  display: flex;
+  align-items: center;
+  gap: 18px;
+  margin-bottom: 36px;
+  opacity: 0;
+  animation: fadeUp 0.6s var(--ease-out-expo) 0.2s forwards;
+}
+
+.eyebrowLine {
+  flex: 0 0 44px;
+  height: 1px;
+  background: var(--color-primary);
+  opacity: 0.6;
+}
+
+/* ── Headline ─────────────────────── */
+.h1 {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+  margin-bottom: 28px;
+  font-family: var(--font-sans);
+  font-size: clamp(44px, 7vw, 96px);
+  font-weight: 700;
+  letter-spacing: -0.03em;
+  line-height: 0.96;
+  color: var(--color-text);
+}
+
+.wordAccent {
+  color: var(--color-secondary);
+  background: linear-gradient(130deg, var(--color-primary) 0%, var(--color-secondary) 45%, var(--color-accent) 100%);
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  background-clip: text;
+}
+
+.headline {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0 0.28em;
+}
+
+.wordWrap {
+  display: inline-block;
+  overflow: hidden;
+}
+
+.word {
+  display: inline-block;
+  opacity: 0;
+  transform: translateY(100%);
+  animation: wordReveal 0.65s var(--ease-out-expo) forwards;
+}
+
+@keyframes wordReveal {
+  to { opacity: 1; transform: translateY(0); }
+}
+
+/* ── Subline ──────────────────────── */
+.sub {
+  font-family: var(--font-sans);
+  font-size: clamp(15px, 1.6vw, 18px);
+  font-weight: 300;
+  line-height: 1.8;
+  color: var(--color-text-muted);
+  max-width: 500px;
+  margin-bottom: 44px;
+  opacity: 0;
+  animation: fadeUp 0.6s var(--ease-out-expo) 1.0s forwards;
+}
+
+/* ── CTAs ─────────────────────────── */
+.ctas {
+  display: flex;
+  align-items: center;
+  gap: 16px;
+  flex-wrap: wrap;
+  opacity: 0;
+  animation: fadeUp 0.6s var(--ease-out-expo) 1.2s forwards;
+  margin-bottom: 48px;
+}
+
+/* ── Brand line ───────────────────── */
+.brandLine {
+  font-family: var(--font-serif);
+  font-size: 13px;
+  font-style: italic;
+  color: var(--color-text-dim);
+  letter-spacing: 0.04em;
+  opacity: 0;
+  animation: fadeIn 0.8s var(--ease-out-expo) 1.6s forwards;
+}
+
+/* ── Scroll indicator ─────────────── */
+.scrollIndicator {
+  position: absolute;
+  bottom: 36px;
+  left: 50%;
+  transform: translateX(-50%);
+  z-index: 2;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 10px;
+  background: none;
+  border: none;
+  cursor: none;
+  opacity: 0;
+  animation: fadeIn 0.6s var(--ease-out-expo) 2.0s forwards;
+}
+
+.scrollDot {
+  width: 1px;
+  height: 56px;
+  background: linear-gradient(to bottom, var(--color-primary) 0%, transparent 100%);
+  display: block;
+  animation: scrollPulse 2.2s var(--ease-in-out) infinite;
+}
+
+@keyframes scrollPulse {
+  0%   { transform: scaleY(0); transform-origin: top; }
+  50%  { transform: scaleY(1); transform-origin: top; }
+  51%  { transform: scaleY(1); transform-origin: bottom; }
+  100% { transform: scaleY(0); transform-origin: bottom; }
+}
+
+.scrollText {
+  font-size: 9px;
+  font-weight: 500;
+  letter-spacing: 0.25em;
+  text-transform: uppercase;
+  color: var(--color-text-dim);
+  writing-mode: vertical-lr;
+}
+
+/* ── Responsive ───────────────────── */
+@media (max-width: 900px) {
+  .inner {
+    margin-left: unset;
+    max-width: 100%;
+  }
+  .overlayLeft {
+    width: 100%;
+    background: rgba(10,8,0,0.72);
+  }
+  .overlayRight { display: none; }
+}
+
+@media (max-width: 600px) {
+  .h1 { font-size: clamp(38px, 11vw, 60px); }
+  .ctas { flex-direction: column; align-items: flex-start; }
+  .ctas > * { width: 100%; justify-content: center; }
+}

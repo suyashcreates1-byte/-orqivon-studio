@@ -1,0 +1,1030 @@
+/* ==========================================================================
+   AURELLE — Luxury Boutique Hospitality Concept
+   Warm Charcoal, Cream Stone & Restrained Brushed Gold
+   ========================================================================== */
+
+.page {
+  --au-charcoal:      #141210;
+  --au-charcoal-deep: #0e0d0b;
+  --au-charcoal-soft: #1d1a16;
+  --au-cream:         #f4efe6;
+  --au-cream-muted:   #e7dfd2;
+  --au-stone:         #9e9589;
+  --au-ink:           #1f1c18;
+  --au-ink-muted:     #5c544b;
+  --au-gold:          #b89b5e;
+  --au-gold-soft:     rgba(184, 155, 94, 0.24);
+  --au-border-dark:   rgba(244, 239, 230, 0.12);
+  --au-border-light:  rgba(31, 28, 24, 0.12);
+
+  --au-serif: 'Playfair Display', Georgia, serif;
+  --au-sans:  'Inter', 'Space Grotesk', sans-serif;
+  --au-ease:  cubic-bezier(0.19, 1, 0.22, 1);
+
+  min-height: 100vh;
+  background: var(--au-charcoal);
+  color: var(--au-cream);
+  font-family: var(--au-sans);
+  cursor: auto;
+}
+
+.page a,
+.page button,
+.page input,
+.page select,
+.page textarea {
+  cursor: pointer;
+}
+
+.page input,
+.page textarea {
+  cursor: text;
+}
+
+.container {
+  max-width: 1320px;
+  margin: 0 auto;
+  padding: 0 clamp(20px, 5vw, 72px);
+}
+
+.eyebrow {
+  display: inline-block;
+  font-size: 11px;
+  font-weight: 600;
+  letter-spacing: 0.26em;
+  text-transform: uppercase;
+  color: var(--au-gold);
+}
+
+/* ── Studio Concept Banner + Nav ──────────────────────────────────────── */
+.header {
+  position: fixed;
+  top: 0; left: 0; right: 0;
+  z-index: 120;
+  transition: background 0.35s var(--au-ease), border-color 0.35s;
+  border-bottom: 1px solid transparent;
+}
+
+.headerScrolled {
+  background: rgba(20, 18, 16, 0.92);
+  backdrop-filter: blur(18px);
+  -webkit-backdrop-filter: blur(18px);
+  border-bottom-color: var(--au-border-dark);
+}
+
+.conceptBar {
+  background: rgba(14, 13, 11, 0.92);
+  border-bottom: 1px solid rgba(184, 155, 94, 0.16);
+  padding: 7px clamp(20px, 5vw, 72px);
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+  font-size: 11px;
+  color: var(--au-stone);
+}
+
+.backLink {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  color: var(--au-cream);
+  text-decoration: none;
+  font-weight: 500;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  transition: color 0.2s;
+}
+
+.backLink:hover { color: var(--au-gold); }
+
+.conceptTag {
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  color: var(--au-gold);
+  font-weight: 500;
+}
+
+.navInner {
+  max-width: 1320px;
+  margin: 0 auto;
+  padding: 18px clamp(20px, 5vw, 72px);
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 32px;
+}
+
+.brand {
+  font-family: var(--au-serif);
+  font-size: 24px;
+  font-weight: 600;
+  letter-spacing: 0.24em;
+  color: var(--au-cream);
+  text-decoration: none;
+}
+
+.navLinks {
+  display: flex;
+  align-items: center;
+  gap: 32px;
+  list-style: none;
+}
+
+.navLinks a {
+  font-size: 12px;
+  font-weight: 500;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  color: rgba(244, 239, 230, 0.78);
+  text-decoration: none;
+  transition: color 0.25s;
+}
+
+.navLinks a:hover { color: var(--au-gold); }
+
+.navCta {
+  padding: 10px 22px;
+  border: 1px solid var(--au-gold-soft);
+  color: var(--au-cream);
+  font-size: 11px;
+  font-weight: 600;
+  letter-spacing: 0.16em;
+  text-transform: uppercase;
+  text-decoration: none;
+  transition: background 0.25s, color 0.25s, border-color 0.25s;
+}
+
+.navCta:hover {
+  background: var(--au-gold);
+  color: var(--au-charcoal);
+  border-color: var(--au-gold);
+}
+
+.menuBtn {
+  display: none;
+  align-items: center;
+  min-height: 40px;
+  background: none;
+  border: 1px solid var(--au-border-dark);
+  color: var(--au-cream);
+  padding: 10px 16px;
+  font-size: 11px;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+}
+
+/* ── Mobile Drawer ────────────────────────────────────────────────────── */
+.mobileDrawer {
+  position: fixed;
+  inset: 0;
+  z-index: 150;
+  background: var(--au-charcoal-deep);
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  padding: 40px clamp(24px, 7vw, 60px);
+  gap: 20px;
+}
+
+.mobileClose {
+  position: absolute;
+  top: 24px;
+  right: 24px;
+  background: none;
+  border: 1px solid var(--au-border-dark);
+  color: var(--au-cream);
+  padding: 8px 14px;
+  font-size: 11px;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+}
+
+.mobileDrawer a {
+  font-family: var(--au-serif);
+  font-size: clamp(28px, 7vw, 42px);
+  color: var(--au-cream);
+  text-decoration: none;
+  border-bottom: 1px solid var(--au-border-dark);
+  padding-bottom: 14px;
+}
+
+.mobileDrawer a:hover { color: var(--au-gold); }
+
+/* ── 1. Hero ──────────────────────────────────────────────────────────── */
+.hero {
+  position: relative;
+  min-height: 100svh;
+  display: flex;
+  align-items: flex-end;
+  padding: 160px 0 clamp(64px, 9vw, 110px);
+  overflow: hidden;
+}
+
+.heroImg {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: center;
+  transform: scale(1.03);
+}
+
+.heroScrim {
+  position: absolute;
+  inset: 0;
+  background:
+    linear-gradient(to top, rgba(14, 13, 11, 0.92) 0%, rgba(14, 13, 11, 0.45) 50%, rgba(14, 13, 11, 0.55) 100%),
+    linear-gradient(to right, rgba(14, 13, 11, 0.72) 0%, transparent 65%);
+}
+
+.heroContent {
+  position: relative;
+  z-index: 2;
+  max-width: 720px;
+}
+
+.heroTitle {
+  font-family: var(--au-serif);
+  font-size: clamp(42px, 6.5vw, 84px);
+  font-weight: 400;
+  line-height: 1.04;
+  letter-spacing: -0.02em;
+  color: var(--au-cream);
+  margin: 18px 0 24px;
+}
+
+.heroTitle em {
+  font-style: italic;
+  color: var(--au-cream-muted);
+}
+
+.heroSub {
+  font-size: clamp(15px, 1.5vw, 18px);
+  font-weight: 300;
+  line-height: 1.75;
+  color: rgba(244, 239, 230, 0.82);
+  max-width: 520px;
+  margin-bottom: 36px;
+}
+
+.heroActions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 16px;
+}
+
+.btnGold {
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+  padding: 15px 32px;
+  background: var(--au-gold);
+  color: var(--au-charcoal-deep);
+  font-size: 12px;
+  font-weight: 600;
+  letter-spacing: 0.16em;
+  text-transform: uppercase;
+  text-decoration: none;
+  border: 1px solid var(--au-gold);
+  transition: transform 0.25s var(--au-ease), background 0.25s;
+}
+
+.btnGold:hover {
+  transform: translateY(-2px);
+  background: #cab074;
+}
+
+.btnGhost {
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+  padding: 15px 32px;
+  background: rgba(20, 18, 16, 0.45);
+  color: var(--au-cream);
+  font-size: 12px;
+  font-weight: 500;
+  letter-spacing: 0.16em;
+  text-transform: uppercase;
+  text-decoration: none;
+  border: 1px solid rgba(244, 239, 230, 0.28);
+  transition: border-color 0.25s, color 0.25s;
+}
+
+.btnGhost:hover {
+  border-color: var(--au-gold);
+  color: var(--au-gold);
+}
+
+/* ── 2. Introduction (Warm Cream Editorial Surface) ───────────────────── */
+.introSection {
+  background: var(--au-cream);
+  color: var(--au-ink);
+  padding: clamp(88px, 11vw, 148px) 0;
+}
+
+.introGrid {
+  display: grid;
+  grid-template-columns: 1.1fr 1fr;
+  gap: clamp(36px, 7vw, 100px);
+  align-items: start;
+}
+
+.introTitle {
+  font-family: var(--au-serif);
+  font-size: clamp(30px, 4vw, 52px);
+  font-weight: 400;
+  line-height: 1.14;
+  color: var(--au-ink);
+  margin-top: 16px;
+}
+
+.introBody {
+  display: flex;
+  flex-direction: column;
+  gap: 20px;
+  font-size: 16px;
+  line-height: 1.85;
+  color: var(--au-ink-muted);
+  padding-top: 8px;
+}
+
+.introMeta {
+  margin-top: 12px;
+  padding-top: 24px;
+  border-top: 1px solid var(--au-border-light);
+  display: flex;
+  gap: 36px;
+  flex-wrap: wrap;
+}
+
+.introMetaItem span {
+  display: block;
+  font-size: 11px;
+  letter-spacing: 0.16em;
+  text-transform: uppercase;
+  color: var(--au-gold);
+  margin-bottom: 4px;
+}
+
+.introMetaItem strong {
+  font-family: var(--au-serif);
+  font-size: 18px;
+  font-weight: 500;
+  color: var(--au-ink);
+}
+
+/* ── 3. Accommodations (Dark Charcoal) ────────────────────────────────── */
+.roomsSection {
+  background: var(--au-charcoal);
+  padding: clamp(88px, 11vw, 148px) 0;
+}
+
+.sectionHeader {
+  max-width: 640px;
+  margin-bottom: clamp(44px, 6vw, 72px);
+}
+
+.sectionTitleLight {
+  font-family: var(--au-serif);
+  font-size: clamp(32px, 4.2vw, 54px);
+  font-weight: 400;
+  line-height: 1.1;
+  color: var(--au-cream);
+  margin: 14px 0 16px;
+}
+
+.sectionLeadLight {
+  font-size: 16px;
+  line-height: 1.8;
+  color: var(--au-stone);
+}
+
+.roomsGrid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: clamp(20px, 2.6vw, 32px);
+}
+
+.roomCard {
+  background: var(--au-charcoal-soft);
+  border: 1px solid var(--au-border-dark);
+  display: flex;
+  flex-direction: column;
+  transition: transform 0.35s var(--au-ease), border-color 0.35s;
+}
+
+.roomCard:hover {
+  transform: translateY(-4px);
+  border-color: var(--au-gold-soft);
+}
+
+.roomImgWrap {
+  aspect-ratio: 4 / 3;
+  overflow: hidden;
+  background: var(--au-charcoal-deep);
+}
+
+.roomImg {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  display: block;
+  transition: transform 0.7s var(--au-ease);
+}
+
+.roomCard:hover .roomImg { transform: scale(1.04); }
+
+.roomBody {
+  padding: 28px;
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  flex: 1;
+}
+
+.roomMeta {
+  display: flex;
+  justify-content: space-between;
+  font-size: 11px;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  color: var(--au-gold);
+}
+
+.roomName {
+  font-family: var(--au-serif);
+  font-size: 26px;
+  font-weight: 400;
+  color: var(--au-cream);
+}
+
+.roomSubtitle {
+  font-size: 13px;
+  color: var(--au-stone);
+}
+
+.roomSummary {
+  font-size: 14px;
+  line-height: 1.75;
+  color: rgba(244, 239, 230, 0.78);
+  flex: 1;
+}
+
+.roomBtn {
+  margin-top: 8px;
+  align-self: flex-start;
+  display: inline-flex;
+  align-items: center;
+  min-height: 44px;
+  background: none;
+  border: none;
+  border-bottom: 1px solid var(--au-gold-soft);
+  padding: 10px 0;
+  color: var(--au-gold);
+  font-size: 11px;
+  font-weight: 600;
+  letter-spacing: 0.16em;
+  text-transform: uppercase;
+  transition: border-color 0.25s, color 0.25s;
+}
+
+.roomBtn:hover {
+  color: var(--au-cream);
+  border-color: var(--au-cream);
+}
+
+/* ── 4. Experiences (Warm Cream Surface) ──────────────────────────────── */
+.expSection {
+  background: var(--au-cream-muted);
+  color: var(--au-ink);
+  padding: clamp(88px, 11vw, 148px) 0;
+}
+
+.expLayout {
+  display: grid;
+  grid-template-columns: 1fr 1.15fr;
+  gap: clamp(36px, 6vw, 84px);
+  align-items: center;
+}
+
+.expTabs {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  margin-top: 32px;
+}
+
+.expTab {
+  text-align: left;
+  background: transparent;
+  border: 1px solid var(--au-border-light);
+  padding: 18px 22px;
+  transition: background 0.25s, border-color 0.25s;
+}
+
+.expTabActive {
+  background: var(--au-cream);
+  border-color: var(--au-gold);
+}
+
+.expTabLabel {
+  display: block;
+  font-size: 11px;
+  letter-spacing: 0.18em;
+  text-transform: uppercase;
+  color: var(--au-gold);
+  margin-bottom: 4px;
+}
+
+.expTabTitle {
+  font-family: var(--au-serif);
+  font-size: 22px;
+  color: var(--au-ink);
+}
+
+.expPanel {
+  background: var(--au-cream);
+  border: 1px solid var(--au-border-light);
+}
+
+.expImgWrap {
+  aspect-ratio: 4 / 3;
+  overflow: hidden;
+}
+
+.expImg {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  display: block;
+}
+
+.expPanelBody {
+  padding: clamp(24px, 3vw, 36px);
+}
+
+.expSubtitle {
+  font-family: var(--au-serif);
+  font-size: 22px;
+  color: var(--au-ink);
+  margin-bottom: 12px;
+}
+
+.expDesc {
+  font-size: 15px;
+  line-height: 1.8;
+  color: var(--au-ink-muted);
+  margin-bottom: 20px;
+}
+
+.expList {
+  list-style: none;
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  border-top: 1px solid var(--au-border-light);
+  padding-top: 16px;
+}
+
+.expList li {
+  font-size: 13px;
+  color: var(--au-ink);
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+
+.expList li::before {
+  content: '';
+  width: 5px;
+  height: 5px;
+  border-radius: 50%;
+  background: var(--au-gold);
+  flex-shrink: 0;
+}
+
+/* ── 5. Gallery ───────────────────────────────────────────────────────── */
+.gallerySection {
+  background: var(--au-charcoal-deep);
+  padding: clamp(88px, 11vw, 148px) 0;
+}
+
+.galleryGrid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 18px;
+}
+
+.galleryItem {
+  position: relative;
+  overflow: hidden;
+  border: 1px solid var(--au-border-dark);
+  background: var(--au-charcoal);
+  padding: 0;
+  text-align: left;
+  aspect-ratio: 4 / 3;
+}
+
+.galleryWide {
+  grid-column: span 2;
+  aspect-ratio: 16 / 9;
+}
+
+.galleryImg {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  display: block;
+  transition: transform 0.7s var(--au-ease);
+}
+
+.galleryItem:hover .galleryImg { transform: scale(1.04); }
+
+.galleryCaption {
+  position: absolute;
+  inset: auto 0 0 0;
+  padding: 20px 22px;
+  background: linear-gradient(to top, rgba(14, 13, 11, 0.88), transparent);
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-end;
+  gap: 12px;
+}
+
+.galleryCat {
+  display: block;
+  font-size: 10px;
+  letter-spacing: 0.2em;
+  text-transform: uppercase;
+  color: var(--au-gold);
+  margin-bottom: 4px;
+}
+
+.galleryTitle {
+  font-family: var(--au-serif);
+  font-size: 18px;
+  color: var(--au-cream);
+}
+
+/* ── 6. Location & Storytelling ───────────────────────────────────────── */
+.locationSection {
+  background: var(--au-charcoal-soft);
+  padding: clamp(88px, 10vw, 140px) 0;
+  border-top: 1px solid var(--au-border-dark);
+  border-bottom: 1px solid var(--au-border-dark);
+}
+
+.locationGrid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: clamp(36px, 6vw, 84px);
+  align-items: center;
+}
+
+.locationStats {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 24px;
+  margin-top: 32px;
+  padding-top: 28px;
+  border-top: 1px solid var(--au-border-dark);
+}
+
+.locationStat span {
+  display: block;
+  font-size: 10px;
+  letter-spacing: 0.18em;
+  text-transform: uppercase;
+  color: var(--au-gold);
+  margin-bottom: 6px;
+}
+
+.locationStat p {
+  font-family: var(--au-serif);
+  font-size: 20px;
+  color: var(--au-cream);
+}
+
+.locationVisual {
+  aspect-ratio: 4 / 3;
+  overflow: hidden;
+  border: 1px solid var(--au-border-dark);
+}
+
+.locationVisual img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  display: block;
+}
+
+/* ── 7. Reservation Inquiry (Cream Surface) ───────────────────────────── */
+.inquirySection {
+  background: var(--au-cream);
+  color: var(--au-ink);
+  padding: clamp(88px, 11vw, 148px) 0;
+}
+
+.inquiryGrid {
+  display: grid;
+  grid-template-columns: 1fr 1.15fr;
+  gap: clamp(36px, 7vw, 92px);
+  align-items: start;
+}
+
+.inquiryTitle {
+  font-family: var(--au-serif);
+  font-size: clamp(30px, 4vw, 50px);
+  font-weight: 400;
+  line-height: 1.1;
+  color: var(--au-ink);
+  margin: 14px 0 18px;
+}
+
+.inquiryLead {
+  font-size: 15px;
+  line-height: 1.8;
+  color: var(--au-ink-muted);
+  margin-bottom: 24px;
+}
+
+.conceptNotice {
+  padding: 18px 20px;
+  border: 1px solid var(--au-border-light);
+  background: var(--au-cream-muted);
+  font-size: 13px;
+  line-height: 1.7;
+  color: var(--au-ink-muted);
+}
+
+.form {
+  display: flex;
+  flex-direction: column;
+  gap: 18px;
+}
+
+.formRow {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 16px;
+}
+
+.field {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+
+.field label {
+  font-size: 11px;
+  font-weight: 600;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  color: var(--au-ink-muted);
+}
+
+.field input,
+.field select,
+.field textarea {
+  padding: 13px 14px;
+  background: #fbf8f3;
+  border: 1px solid var(--au-border-light);
+  color: var(--au-ink);
+  font-family: var(--au-sans);
+  font-size: 14px;
+  border-radius: 0;
+}
+
+.field input:focus,
+.field select:focus,
+.field textarea:focus {
+  outline: 2px solid var(--au-gold);
+  outline-offset: 0;
+}
+
+.fieldError {
+  font-size: 12px;
+  color: #9e3824;
+}
+
+.inquiryResult {
+  margin-top: 10px;
+  padding: 20px;
+  background: var(--au-charcoal);
+  color: var(--au-cream);
+  font-size: 13px;
+  line-height: 1.7;
+}
+
+.inquiryResult strong {
+  display: block;
+  font-family: var(--au-serif);
+  font-size: 18px;
+  font-weight: 400;
+  color: var(--au-gold);
+  margin-bottom: 6px;
+}
+
+/* ── 8. Footer ────────────────────────────────────────────────────────── */
+.footer {
+  background: var(--au-charcoal-deep);
+  padding: 64px 0 36px;
+  border-top: 1px solid var(--au-border-dark);
+}
+
+.footerTop {
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-start;
+  gap: 40px;
+  flex-wrap: wrap;
+  padding-bottom: 40px;
+  border-bottom: 1px solid var(--au-border-dark);
+}
+
+.footerBrand {
+  max-width: 340px;
+}
+
+.footerDesc {
+  font-size: 13px;
+  line-height: 1.75;
+  color: var(--au-stone);
+  margin-top: 14px;
+}
+
+.footerNav {
+  display: flex;
+  gap: 28px;
+  flex-wrap: wrap;
+}
+
+.footerNav a {
+  font-size: 12px;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  color: var(--au-stone);
+  text-decoration: none;
+}
+
+.footerNav a:hover { color: var(--au-gold); }
+
+.footerBottom {
+  padding-top: 24px;
+  display: flex;
+  justify-content: space-between;
+  gap: 16px;
+  flex-wrap: wrap;
+  font-size: 12px;
+  color: var(--au-stone);
+}
+
+/* ── Modals (Room Details & Lightbox) ─────────────────────────────────── */
+.modalBackdrop {
+  position: fixed;
+  inset: 0;
+  z-index: 200;
+  background: rgba(10, 9, 8, 0.86);
+  backdrop-filter: blur(10px);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 20px;
+}
+
+.modalCard {
+  background: var(--au-charcoal-soft);
+  border: 1px solid var(--au-gold-soft);
+  max-width: 780px;
+  width: 100%;
+  max-height: 90vh;
+  overflow-y: auto;
+  position: relative;
+}
+
+.modalClose {
+  position: absolute;
+  top: 16px;
+  right: 16px;
+  z-index: 2;
+  background: rgba(14, 13, 11, 0.82);
+  border: 1px solid var(--au-border-dark);
+  color: var(--au-cream);
+  padding: 8px 14px;
+  font-size: 11px;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+}
+
+.modalImg {
+  width: 100%;
+  aspect-ratio: 16 / 9;
+  object-fit: cover;
+  display: block;
+}
+
+.modalBody {
+  padding: clamp(24px, 4vw, 40px);
+}
+
+.modalBody h3 {
+  font-family: var(--au-serif);
+  font-size: 30px;
+  font-weight: 400;
+  margin: 10px 0 12px;
+}
+
+.modalBody p {
+  font-size: 15px;
+  line-height: 1.8;
+  color: rgba(244, 239, 230, 0.82);
+  margin-bottom: 20px;
+}
+
+.modalList {
+  list-style: none;
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  margin-bottom: 28px;
+}
+
+.modalList li {
+  font-size: 13px;
+  color: var(--au-cream-muted);
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+
+.modalList li::before {
+  content: '';
+  width: 4px;
+  height: 4px;
+  border-radius: 50%;
+  background: var(--au-gold);
+}
+
+.lightboxCard {
+  max-width: 960px;
+  width: 100%;
+  position: relative;
+}
+
+.lightboxImg {
+  width: 100%;
+  max-height: 75vh;
+  object-fit: contain;
+  display: block;
+  background: #090807;
+}
+
+.lightboxBar {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 16px 0 0;
+  color: var(--au-cream);
+}
+
+.lightboxControls {
+  display: flex;
+  gap: 10px;
+}
+
+.lightboxControls button {
+  min-height: 40px;
+  background: var(--au-charcoal-soft);
+  border: 1px solid var(--au-border-dark);
+  color: var(--au-cream);
+  padding: 10px 18px;
+  font-size: 11px;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+}
+
+/* ── Responsive ───────────────────────────────────────────────────────── */
+@media (max-width: 980px) {
+  .roomsGrid { grid-template-columns: 1fr 1fr; }
+  .expLayout,
+  .introGrid,
+  .locationGrid,
+  .inquiryGrid { grid-template-columns: 1fr; }
+}
+
+@media (max-width: 820px) {
+  .navLinks,
+  .navCta { display: none; }
+  .menuBtn { display: inline-flex; }
+  .galleryGrid { grid-template-columns: 1fr; }
+  .galleryWide { grid-column: span 1; aspect-ratio: 4 / 3; }
+}
+
+@media (max-width: 640px) {
+  .roomsGrid,
+  .formRow { grid-template-columns: 1fr; }
+  .conceptBar { flex-direction: column; align-items: flex-start; gap: 4px; }
+}
+

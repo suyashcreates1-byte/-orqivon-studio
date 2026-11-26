@@ -1,0 +1,180 @@
+.section {
+  padding: var(--section-padding) 0;
+  position: relative;
+  overflow: hidden;
+}
+
+.rule {
+  position: absolute;
+  top: 0; left: 0; right: 0;
+  height: 1px;
+  background: linear-gradient(90deg, transparent, var(--color-border), transparent);
+}
+
+.bg {
+  position: absolute;
+  inset: 0;
+  background:
+    radial-gradient(ellipse 55% 45% at 85% 50%, rgba(196,160,82,0.04) 0%, transparent 70%),
+    var(--color-bg-2);
+  pointer-events: none;
+}
+
+.header {
+  max-width: 560px;
+  margin-bottom: clamp(60px, 8vw, 100px);
+}
+
+.title {
+  font-family: var(--font-sans);
+  font-size: clamp(30px, 4vw, 54px);
+  font-weight: 700;
+  letter-spacing: -0.025em;
+  line-height: 1.08;
+  margin-top: 20px;
+}
+
+/* ── Steps layout ─────────────────── */
+.stepsWrap {
+  display: flex;
+  position: relative;
+}
+
+.lineTrack {
+  position: absolute;
+  left: 24px;
+  top: 0;
+  bottom: 0;
+  width: 1px;
+  background: var(--color-border-soft);
+  overflow: hidden;
+}
+
+.line {
+  position: absolute;
+  top: 0; left: 0; right: 0;
+  height: 100%;
+  background: linear-gradient(to bottom, var(--color-primary), var(--color-accent));
+  transform: scaleY(0);
+  transform-origin: top;
+  transition: transform 0.1s linear;
+}
+
+.steps {
+  display: flex;
+  flex-direction: column;
+  width: 100%;
+  padding-left: 60px;
+}
+
+.step {
+  display: flex;
+  gap: 40px;
+  padding: clamp(36px, 5vw, 60px) 0;
+  border-bottom: 1px solid var(--color-border-soft);
+  position: relative;
+  transition: padding 0.3s;
+}
+
+.step:last-child { border-bottom: none; }
+
+/* ── Left column ──────────────────── */
+.stepLeft {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 12px;
+  flex-shrink: 0;
+  margin-left: -60px;
+}
+
+.dot {
+  position: relative;
+  width: 48px;
+  height: 48px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  border: 1px solid var(--color-border);
+  border-radius: 50%;
+  background: var(--color-bg);
+  transition: border-color 0.3s, background 0.3s;
+}
+
+.step:hover .dot {
+  border-color: var(--color-primary);
+  background: rgba(196,160,82,0.08);
+}
+
+.dotInner {
+  width: 7px;
+  height: 7px;
+  border-radius: 50%;
+  background: linear-gradient(135deg, var(--color-primary), var(--color-accent));
+  transition: transform 0.3s var(--ease-out-expo);
+}
+
+.step:hover .dotInner { transform: scale(1.4); }
+
+.stepNum {
+  font-family: var(--font-serif);
+  font-size: 11px;
+  font-style: italic;
+  color: var(--color-text-dim);
+  letter-spacing: 0.08em;
+}
+
+/* ── Right column ─────────────────── */
+.stepRight { flex: 1; padding-top: 10px; }
+
+.stepTitle {
+  font-family: var(--font-sans);
+  font-size: clamp(22px, 2.8vw, 40px);
+  font-weight: 700;
+  letter-spacing: -0.02em;
+  color: var(--color-text);
+  margin-bottom: 14px;
+  transition: color 0.3s;
+}
+
+.step:hover .stepTitle { color: var(--color-secondary); }
+
+.stepDesc {
+  font-size: clamp(14px, 1.4vw, 16px);
+  color: var(--color-text-muted);
+  line-height: 1.85;
+  max-width: 560px;
+  margin-bottom: 22px;
+}
+
+.keywords {
+  display: flex;
+  gap: 7px;
+  flex-wrap: wrap;
+}
+
+.keyword {
+  font-size: 11px;
+  font-weight: 600;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  color: var(--color-text-dim);
+  padding: 4px 11px;
+  border: 1px solid var(--color-border-soft);
+  border-radius: 2px;
+  transition: border-color 0.3s, color 0.3s;
+}
+
+.step:hover .keyword {
+  border-color: var(--color-border);
+  color: var(--color-text-muted);
+}
+
+/* ── Responsive ───────────────────── */
+@media (max-width: 600px) {
+  .steps { padding-left: 48px; }
+  .stepLeft { margin-left: -48px; }
+  .dot { width: 36px; height: 36px; }
+  .step { gap: 20px; }
+  .stepRight { padding-top: 2px; }
+}
