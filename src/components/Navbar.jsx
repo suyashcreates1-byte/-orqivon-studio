@@ -14,6 +14,18 @@ export default function Navbar() {
   const [menuOpen,  setMenuOpen]  = useState(false)
   const [active,    setActive]    = useState('hero')
   const hamburgerRef = useRef(null)
+  const drawerRef    = useRef(null)
+
+  const closeDrawer = () => {
+    if (drawerRef.current?.contains(document.activeElement)) {
+      if (hamburgerRef.current && hamburgerRef.current.offsetParent !== null) {
+        hamburgerRef.current.focus({ preventScroll: true })
+      } else if (document.activeElement instanceof HTMLElement) {
+        document.activeElement.blur()
+      }
+    }
+    setMenuOpen(false)
+  }
 
   useEffect(() => {
     const onScroll = () => setScrolled(window.scrollY > 60)
@@ -32,15 +44,17 @@ export default function Navbar() {
     return () => obs.disconnect()
   }, [])
 
-  /* Lock body scroll when mobile menu open & close on Escape */
+  /* Sync inert property, lock body scroll when mobile menu open, & close on Escape */
   useEffect(() => {
+    if (drawerRef.current) {
+      drawerRef.current.inert = !menuOpen
+    }
     document.body.style.overflow = menuOpen ? 'hidden' : ''
     if (!menuOpen) return () => { document.body.style.overflow = '' }
 
     const onKeyDown = (e) => {
       if (e.key === 'Escape') {
-        setMenuOpen(false)
-        hamburgerRef.current?.focus()
+        closeDrawer()
       }
     }
     window.addEventListener('keydown', onKeyDown)
@@ -51,7 +65,7 @@ export default function Navbar() {
   }, [menuOpen])
 
   const handleLink = (href) => {
-    setMenuOpen(false)
+    closeDrawer()
     document.querySelector(href)?.scrollIntoView({ behavior: 'smooth' })
   }
 
@@ -106,7 +120,7 @@ export default function Navbar() {
           <button
             ref={hamburgerRef}
             className={`${styles.hamburger} ${menuOpen ? styles.open : ''}`}
-            onClick={() => setMenuOpen(p => !p)}
+            onClick={() => (menuOpen ? closeDrawer() : setMenuOpen(true))}
             aria-label={menuOpen ? 'Close menu' : 'Open menu'}
             aria-expanded={menuOpen}
             aria-controls="mobile-navigation-drawer"
@@ -118,6 +132,7 @@ export default function Navbar() {
 
       {/* Mobile overlay */}
       <div
+        ref={drawerRef}
         id="mobile-navigation-drawer"
         className={`${styles.mobileMenu} ${menuOpen ? styles.mobileOpen : ''}`}
         aria-hidden={!menuOpen}

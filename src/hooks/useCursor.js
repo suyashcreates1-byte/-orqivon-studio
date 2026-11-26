@@ -36,12 +36,13 @@ export default function useCursor() {
 
     const onEnter = (e) => {
       const el = e.target
+      if (!(el instanceof Element)) return
       if (
         el.tagName === 'A' ||
         el.tagName === 'BUTTON' ||
         el.closest('a') ||
         el.closest('button') ||
-        el.dataset.cursor === 'hover'
+        el.dataset?.cursor === 'hover'
       ) {
         setIsHovering(true)
       }
