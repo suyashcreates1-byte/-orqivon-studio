@@ -47,9 +47,9 @@ function Arch({ cfg, index, reducedMotion }) {
   const geo = useMemo(() =>
     new THREE.TubeGeometry(
       new SemiCircleCurve(cfg.radius),
-      160,   // path segments — smooth curve
+      96,    // path segments — smooth curve with lower vertex cost
       cfg.tubeR,
-      16,    // radial segments — round tube cross-section
+      12,    // radial segments — round tube cross-section
       false
     )
   , [cfg.radius, cfg.tubeR])
@@ -275,77 +275,93 @@ function CameraRig({ mouse, mobile = false, reducedMotion = false }) {
 
 /* ── Exported canvas ─────────────────────────────────────────────────────── */
 export default function HeroScene({ mouse }) {
+  const wrapRef = useRef(null)
   const [mobile, setMobile] = useState(
     () => typeof window !== 'undefined' && window.innerWidth < 900
   )
   const [reducedMotion, setReducedMotion] = useState(
     () => typeof window !== 'undefined' && window.matchMedia('(prefers-reduced-motion: reduce)').matches
   )
+  const [inView, setInView] = useState(true)
+  const [tabVisible, setTabVisible] = useState(
+    () => (typeof document === 'undefined' ? true : !document.hidden)
+  )
 
   useEffect(() => {
     const onResize = () => setMobile(window.innerWidth < 900)
     const mq = window.matchMedia('(prefers-reduced-motion: reduce)')
     const onMq = (e) => setReducedMotion(e.matches)
+    const onVis = () => setTabVisible(!document.hidden)
     window.addEventListener('resize', onResize, { passive: true })
     mq.addEventListener('change', onMq)
+    document.addEventListener('visibilitychange', onVis)
+
+    let io = null
+    if (wrapRef.current && typeof IntersectionObserver !== 'undefined') {
+      io = new IntersectionObserver(
+        ([entry]) => setInView(entry.isIntersecting),
+        { threshold: 0.01 }
+      )
+      io.observe(wrapRef.current)
+    }
+
     return () => {
       window.removeEventListener('resize', onResize)
       mq.removeEventListener('change', onMq)
+      document.removeEventListener('visibilitychange', onVis)
+      io?.disconnect()
     }
   }, [])
 
+  const shouldAnimate = inView && tabVisible && !reducedMotion
+
   return (
-    <Canvas
-      camera={{ position: [mobile ? 0 : -1.5, 0.5, mobile ? 10 : 9], fov: 52 }}
-      dpr={[1, mobile ? 1.25 : 1.5]}
-      gl={{
-        antialias: true,
-        toneMapping: THREE.ACESFilmicToneMapping,
-        toneMappingExposure: 1.1,
-      }}
-      style={{ background: 'transparent' }}
-    >
-      {/* Scene background */}
-      <color attach="background" args={['#080400']} />
-      <fog attach="fog" args={['#080400', 16, 32]} />
+    <div ref={wrapRef} style={{ width: '100%', height: '100%' }}>
+      <Canvas
+        frameloop={shouldAnimate ? 'always' : 'demand'}
+        camera={{ position: [mobile ? 0 : -1.5, 0.5, mobile ? 10 : 9], fov: 52 }}
+        dpr={[1, mobile ? 1.25 : 1.5]}
+        gl={{
+          antialias: true,
+          powerPreference: 'high-performance',
+          toneMapping: THREE.ACESFilmicToneMapping,
+          toneMappingExposure: 1.1,
+        }}
+        style={{ background: 'transparent' }}
+      >
+        {/* Scene background */}
+        <color attach="background" args={['#080400']} />
+        <fog attach="fog" args={['#080400', 16, 32]} />
 
-      {/* ── Cinematic three-point lighting ──────────────────────────────── */}
-      {/* Very dark ambient — keep the scene dramatic */}
-      <ambientLight intensity={0.04} color="#1a0800" />
+        {/* ── Cinematic three-point lighting ──────────────────────────────── */}
+        <ambientLight intensity={0.04} color="#1a0800" />
+        <directionalLight position={[8,  7,  5]}  intensity={3.8} color="#FFD888" />
+        <directionalLight position={[-6, 2,  3]}  intensity={0.7} color="#B06020" />
+        <directionalLight position={[1, -4, -8]}  intensity={0.3} color="#304870" />
+        <pointLight position={[1.6,  1.0,  0.0]} color="#F0C060" intensity={1.6} distance={9} decay={2} />
+        <pointLight position={[1.6,  0.5, -2.0]} color="#C07030" intensity={1.0} distance={7} decay={2} />
+        <pointLight position={[1.6,  0.0, -4.0]} color="#E8A040" intensity={0.6} distance={5} decay={2} />
 
-      {/* KEY — warm champagne from upper-right: primary specular source */}
-      <directionalLight position={[8,  7,  5]}  intensity={3.8} color="#FFD888" />
+        <Suspense fallback={null}>
+          {/* Primary sculpture */}
+          <GatewayStack mobile={mobile} reducedMotion={reducedMotion} />
 
-      {/* FILL — muted amber from left: soften hard shadows */}
-      <directionalLight position={[-6, 2,  3]}  intensity={0.7} color="#B06020" />
+          {/* Floating gold-leaf flakes */}
+          <GoldLeafShards mobile={mobile} reducedMotion={reducedMotion} />
 
-      {/* RIM — cool blue-grey separation from behind */}
-      <directionalLight position={[1, -4, -8]}  intensity={0.3} color="#304870" />
+          {/* Fine ambient sparkles — very restrained */}
+          <Sparkles
+            count={mobile ? 10 : 22}
+            scale={[12, 8, 9]}
+            size={0.85}
+            speed={reducedMotion ? 0 : 0.07}
+            color="#D6B77A"
+            opacity={0.26}
+          />
+        </Suspense>
 
-      {/* Interior arch glow — simulates light bouncing inside the tunnel */}
-      <pointLight position={[1.6,  1.0,  0.0]} color="#F0C060" intensity={1.6} distance={9} decay={2} />
-      <pointLight position={[1.6,  0.5, -2.0]} color="#C07030" intensity={1.0} distance={7} decay={2} />
-      <pointLight position={[1.6,  0.0, -4.0]} color="#E8A040" intensity={0.6} distance={5} decay={2} />
-
-      <Suspense fallback={null}>
-        {/* Primary sculpture */}
-        <GatewayStack mobile={mobile} reducedMotion={reducedMotion} />
-
-        {/* Floating gold-leaf flakes */}
-        <GoldLeafShards mobile={mobile} reducedMotion={reducedMotion} />
-
-        {/* Fine ambient sparkles — very restrained */}
-        <Sparkles
-          count={mobile ? 10 : 22}
-          scale={[12, 8, 9]}
-          size={0.85}
-          speed={reducedMotion ? 0 : 0.07}
-          color="#D6B77A"
-          opacity={0.26}
-        />
-      </Suspense>
-
-      <CameraRig mouse={mouse} mobile={mobile} reducedMotion={reducedMotion} />
-    </Canvas>
+        <CameraRig mouse={mouse} mobile={mobile} reducedMotion={reducedMotion} />
+      </Canvas>
+    </div>
   )
 }

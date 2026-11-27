@@ -254,6 +254,7 @@ export default function Work() {
                       href={project.href}
                       className={styles.cardLink}
                       style={{ opacity: 1, transform: 'none' }}
+                      aria-label={`View ${project.title} concept`}
                     >
                       {project.actionLabel || 'View Concept'}
                       <svg width="12" height="12" viewBox="0 0 12 12" fill="none" aria-hidden="true">
@@ -264,6 +265,7 @@ export default function Work() {
                     <a
                       href="#contact"
                       className={styles.cardLink}
+                      aria-label={`Discuss ${project.title} concept`}
                       onClick={e => { e.preventDefault(); document.querySelector('#contact')?.scrollIntoView({ behavior: 'smooth' }) }}
                     >
                       Discuss this concept

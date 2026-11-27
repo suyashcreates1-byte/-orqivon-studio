@@ -1,9 +1,10 @@
 import { useEffect, useRef } from 'react'
 
 /**
- * Scroll-triggered reveal using IntersectionObserver + MutationObserver.
- * Safely re-initializes on component mount and reveals elements already
- * within or above the viewport (e.g. after returning from sub-routes).
+ * Scroll-triggered reveal using IntersectionObserver.
+ * Avoids forced reflows and global body MutationObserver overhead:
+ * IntersectionObserver asynchronously reports intersection without layout reads,
+ * and a targeted observer on #work handles filtered project cards.
  */
 export function useScrollReveal() {
   useEffect(() => {
@@ -19,28 +20,23 @@ export function useScrollReveal() {
       { threshold: 0.08, rootMargin: '0px 0px -40px 0px' }
     )
 
-    const observeAll = () => {
-      const els = document.querySelectorAll('.reveal:not(.visible)')
-      els.forEach((el) => {
-        const rect = el.getBoundingClientRect()
-        if (rect.top < window.innerHeight + 60) {
-          el.classList.add('visible')
-        } else {
-          observer.observe(el)
-        }
-      })
+    const observeTargets = (root = document) => {
+      const els = root.querySelectorAll('.reveal:not(.visible)')
+      els.forEach((el) => observer.observe(el))
     }
 
-    observeAll()
+    observeTargets()
 
-    const mutationObserver = new MutationObserver(() => {
-      observeAll()
-    })
-    mutationObserver.observe(document.body, { childList: true, subtree: true })
+    const workSection = document.getElementById('work')
+    let workObserver = null
+    if (workSection) {
+      workObserver = new MutationObserver(() => observeTargets(workSection))
+      workObserver.observe(workSection, { childList: true, subtree: true })
+    }
 
     return () => {
       observer.disconnect()
-      mutationObserver.disconnect()
+      workObserver?.disconnect()
     }
   }, [])
 }

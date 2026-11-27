@@ -1,0 +1,150 @@
+warning: in the working copy of 'index.html', LF will be replaced by CRLF the next time Git touches it
+warning: in the working copy of 'src/components/Footer.jsx', LF will be replaced by CRLF the next time Git touches it
+warning: in the working copy of 'src/components/Process.jsx', LF will be replaced by CRLF the next time Git touches it
+warning: in the working copy of 'src/components/Work.jsx', LF will be replaced by CRLF the next time Git touches it
+warning: in the working copy of 'src/hooks/useScrollReveal.js', LF will be replaced by CRLF the next time Git touches it
+warning: in the working copy of 'src/index.css', LF will be replaced by CRLF the next time Git touches it
+warning: in the working copy of 'src/three/HeroScene.jsx', LF will be replaced by CRLF the next time Git touches it
+warning: in the working copy of 'vercel.json', LF will be replaced by CRLF the next time Git touches it
+[1mdiff --git a/index.html b/index.html[m
+[1mindex 214982e..1f2131a 100644[m
+[1m--- a/index.html[m
+[1m+++ b/index.html[m
+[36m@@ -22,10 +22,21 @@[m
+     <meta name="twitter:title"       content="ORQIVON — Creative Technology Studio" />[m
+     <meta name="twitter:description" content="Building distinctive digital experiences, intelligent systems, and creative technology." />[m
+ [m
+[31m-    <!-- Fonts -->[m
+[32m+[m[32m    <!-- Fonts (non-blocking preload) -->[m
+     <link rel="preconnect" href="https://fonts.googleapis.com" />[m
+     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />[m
+[31m-    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=Playfair+Display:ital,wght@0,400;0,600;0,700;1,400;1,600&family=Space+Grotesk:wght@300;400;500;600;700&display=swap" rel="stylesheet" />[m
+[32m+[m[32m    <link[m
+[32m+[m[32m      rel="preload"[m
+[32m+[m[32m      as="style"[m
+[32m+[m[32m      href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=Playfair+Display:ital,wght@0,400;0,600;0,700;1,400;1,600&family=Space+Grotesk:wght@300;400;500;600;700&display=swap"[m
+[32m+[m[32m      onload="this.onload=null;this.rel='stylesheet'"[m
+[32m+[m[32m    />[m
+[32m+[m[32m    <noscript>[m
+[32m+[m[32m      <link[m
+[32m+[m[32m        href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=Playfair+Display:ital,wght@0,400;0,600;0,700;1,400;1,600&family=Space+Grotesk:wght@300;400;500;600;700&display=swap"[m
+[32m+[m[32m        rel="stylesheet"[m
+[32m+[m[32m      />[m
+[32m+[m[32m    </noscript>[m
+   </head>[m
+   <body>[m
+     <div id="root"></div>[m
+[1mdiff --git a/src/components/Footer.jsx b/src/components/Footer.jsx[m
+[1mindex 6dae05e..05d3c96 100644[m
+[1m--- a/src/components/Footer.jsx[m
+[1m+++ b/src/components/Footer.jsx[m
+[36m@@ -66,7 +66,7 @@[m [mexport default function Footer() {[m
+ [m
+           {/* Navigation */}[m
+           <div className={styles.col}>[m
+[31m-            <h4 className={styles.colTitle}>Navigation</h4>[m
+[32m+[m[32m            <h3 className={styles.colTitle}>Navigation</h3>[m
+             <ul className={styles.colLinks}>[m
+               {navLinks.map(({ label, href }) => ([m
+                 <li key={label}>[m
+[36m@@ -83,7 +83,7 @@[m [mexport default function Footer() {[m
+ [m
+           {/* Divisions */}[m
+           <div className={styles.col}>[m
+[31m-            <h4 className={styles.colTitle}>Divisions</h4>[m
+[32m+[m[32m            <h3 className={styles.colTitle}>Divisions</h3>[m
+             <ul className={styles.colLinks}>[m
+               {divisions.map((d) => ([m
+                 <li key={d}>[m
+[36m@@ -100,7 +100,7 @@[m [mexport default function Footer() {[m
+ [m
+           {/* Contact CTA */}[m
+           <div className={styles.col}>[m
+[31m-            <h4 className={styles.colTitle}>Start a Project</h4>[m
+[32m+[m[32m            <h3 className={styles.colTitle}>Start a Project</h3>[m
+             <p className={styles.ctaText}>[m
+               Have an idea worth building? Let&apos;s turn it into something meaningful.[m
+             </p>[m
+[1mdiff --git a/src/components/Process.jsx b/src/components/Process.jsx[m
+[1mindex 0fa2138..d716b73 100644[m
+[1m--- a/src/components/Process.jsx[m
+[1m+++ b/src/components/Process.jsx[m
+[36m@@ -38,7 +38,9 @@[m [mexport default function Process() {[m
+   const lineRef = useRef(null)[m
+ [m
+   useEffect(() => {[m
+[31m-    const handleScroll = () => {[m
+[32m+[m[32m    let rafId = 0[m
+[32m+[m[32m    const updateLine = () => {[m
+[32m+[m[32m      rafId = 0[m
+       if (!lineRef.current) return[m
+       const rect = lineRef.current.closest('section')?.getBoundingClientRect()[m
+       if (!rect) return[m
+[36m@@ -47,9 +49,15 @@[m [mexport default function Process() {[m
+       ))[m
+       lineRef.current.style.transform = `scaleY(${progress})`[m
+     }[m
+[32m+[m[32m    const handleScroll = () => {[m
+[32m+[m[32m      if (!rafId) rafId = requestAnimationFrame(updateLine)[m
+[32m+[m[32m    }[m
+     window.addEventListener('scroll', handleScroll, { passive: true })[m
+[31m-    handleScroll()[m
+[31m-    return () => window.removeEventListener('scroll', handleScroll)[m
+[32m+[m[32m    rafId = requestAnimationFrame(updateLine)[m
+[32m+[m[32m    return () => {[m
+[32m+[m[32m      window.removeEventListener('scroll', handleScroll)[m
+[32m+[m[32m      if (rafId) cancelAnimationFrame(rafId)[m
+[32m+[m[32m    }[m
+   }, [])[m
+ [m
+   return ([m
+[1mdiff --git a/src/components/Work.jsx b/src/components/Work.jsx[m
+[1mindex c451ae7..e2c9e0e 100644[m
+[1m--- a/src/components/Work.jsx[m
+[1m+++ b/src/components/Work.jsx[m
+[36m@@ -254,6 +254,7 @@[m [mexport default function Work() {[m
+                       href={project.href}[m
+                       className={styles.cardLink}[m
+                       style={{ opacity: 1, transform: 'none' }}[m
+[32m+[m[32m                      aria-label={`View ${project.title} concept`}[m
+                     >[m
+                       {project.actionLabel || 'View Concept'}[m
+                       <svg width="12" height="12" viewBox="0 0 12 12" fill="none" aria-hidden="true">[m
+[36m@@ -264,6 +265,7 @@[m [mexport default function Work() {[m
+                     <a[m
+                       href="#contact"[m
+                       className={styles.cardLink}[m
+[32m+[m[32m                      aria-label={`Discuss ${project.title} concept`}[m
+                       onClick={e => { e.preventDefault(); document.querySelector('#contact')?.scrollIntoView({ behavior: 'smooth' }) }}[m
+                     >[m
+                       Discuss this concept[m
+[1mdiff --git a/src/hooks/useScrollReveal.js b/src/hooks/useScrollReveal.js[m
+[1mindex 6a16795..69fbf6a 100644[m
+[1m--- a/src/hooks/useScrollReveal.js[m
+[1m+++ b/src/hooks/useScrollReveal.js[m
+[36m@@ -1,9 +1,10 @@[m
+ import { useEffect, useRef } from 'react'[m
+ [m
+ /**[m
+[31m- * Scroll-triggered reveal using IntersectionObserver + MutationObserver.[m
+[31m- * Safely re-initializes on component mount and reveals elements already[m
+[31m- * within or above the viewport (e.g. after returning from sub-routes).[m
+[32m+[m[32m * Scroll-triggered reveal using IntersectionObserver.[m
+[32m+[m[32m * Avoids forced reflows and global body MutationObserver overhead:[m
+[32m+[m[32m * IntersectionObserver asynchronously reports intersection without layout reads,[m
+[32m+[m[32m * and a targeted observer on #work handles filtered project cards.[m
+  */[m
+ export function useScrollReveal() {[m
+   useEffect(() => {[m
+[36m@@ -19,28 +20,23 @@[m [mexport function useScrollReveal() {[m
+       { threshold: 0.08, rootMargin: '0px 0px -40px 0px' }[m
+     )[m
+ [m
+[31m-    const observeAll = () => {[m
+[31m-      const els = document.querySelectorAll('.reveal:not(.visible)')[m
+[31m-      els.forEach((el) => {[m
+[31m-        const rect = el.getBoundingClientRect()[m
+[31m-        if (rect.top < window.innerHeight + 60) {[m
+[31m-          el.classList.add('visible')[m
+[31m-        } else {[m
+[31m-  

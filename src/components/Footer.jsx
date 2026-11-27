@@ -66,7 +66,7 @@ export default function Footer() {
 
           {/* Navigation */}
           <div className={styles.col}>
-            <h4 className={styles.colTitle}>Navigation</h4>
+            <h3 className={styles.colTitle}>Navigation</h3>
             <ul className={styles.colLinks}>
               {navLinks.map(({ label, href }) => (
                 <li key={label}>
@@ -83,7 +83,7 @@ export default function Footer() {
 
           {/* Divisions */}
           <div className={styles.col}>
-            <h4 className={styles.colTitle}>Divisions</h4>
+            <h3 className={styles.colTitle}>Divisions</h3>
             <ul className={styles.colLinks}>
               {divisions.map((d) => (
                 <li key={d}>
@@ -100,7 +100,7 @@ export default function Footer() {
 
           {/* Contact CTA */}
           <div className={styles.col}>
-            <h4 className={styles.colTitle}>Start a Project</h4>
+            <h3 className={styles.colTitle}>Start a Project</h3>
             <p className={styles.ctaText}>
               Have an idea worth building? Let&apos;s turn it into something meaningful.
             </p>

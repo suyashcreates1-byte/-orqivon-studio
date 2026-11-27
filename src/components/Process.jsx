@@ -38,7 +38,9 @@ export default function Process() {
   const lineRef = useRef(null)
 
   useEffect(() => {
-    const handleScroll = () => {
+    let rafId = 0
+    const updateLine = () => {
+      rafId = 0
       if (!lineRef.current) return
       const rect = lineRef.current.closest('section')?.getBoundingClientRect()
       if (!rect) return
@@ -47,9 +49,15 @@ export default function Process() {
       ))
       lineRef.current.style.transform = `scaleY(${progress})`
     }
+    const handleScroll = () => {
+      if (!rafId) rafId = requestAnimationFrame(updateLine)
+    }
     window.addEventListener('scroll', handleScroll, { passive: true })
-    handleScroll()
-    return () => window.removeEventListener('scroll', handleScroll)
+    rafId = requestAnimationFrame(updateLine)
+    return () => {
+      window.removeEventListener('scroll', handleScroll)
+      if (rafId) cancelAnimationFrame(rafId)
+    }
   }, [])
 
   return (
